@@ -31,6 +31,10 @@ Set \`DATABASE_URL\` to the Supabase pooled connection and \`DIRECT_URL\` to the
 
 This repository contains the database schema and application integration. It does not provision third-party accounts or store their credentials.
 
+## Administration API
+
+Administrative endpoints require the server-only `HSN_ADMIN_API_KEY` bearer token. Use this only from a trusted administrative environment; never place it in browser code. Available endpoints include creating membership categories and initial fee versions, approving membership applications for payment, creating events and ticket types, and configuring donation presets. A full authenticated admin dashboard and role-based user management are still required before launch.
+
 ## Payment flows
 
 1. Create a membership application: \`POST /api/membership/applications\`.
