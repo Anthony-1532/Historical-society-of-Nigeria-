@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { paymentWebhookEvents } from "@/db/schema";
 import { fulfilVerifiedPayment } from "@/lib/payment-fulfilment";
@@ -16,17 +17,22 @@ export async function POST(request: Request) {
   const b = Buffer.from(expected);
   if (a.length !== b.length || !timingSafeEqual(a, b)) return NextResponse.json({ error: "Invalid signature." }, { status: 401 });
 
+  let event: any;
+  try { event = JSON.parse(rawBody); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
+  const eventId = String(event.data?.id || event.data?.reference || "");
+  if (!eventId) return NextResponse.json({ received: true });
+
   try {
-    const event = JSON.parse(rawBody);
-    const eventId = String(event.data?.id || event.data?.reference || "");
-    if (!eventId) return NextResponse.json({ received: true });
     const [stored] = await db.insert(paymentWebhookEvents).values({
       providerEventId: eventId,
       eventType: String(event.event || "unknown"),
       payload: event,
-      processedAt: new Date(),
     }).onConflictDoNothing().returning();
-    if (!stored) return NextResponse.json({ received: true, duplicate: true });
+
+    if (!stored) {
+      const [existing] = await db.select().from(paymentWebhookEvents).where(eq(paymentWebhookEvents.providerEventId, eventId)).limit(1);
+      if (existing?.processedAt) return NextResponse.json({ received: true, duplicate: true });
+    }
 
     if (event.event === "charge.success") {
       const data = event.data;
@@ -38,9 +44,10 @@ export async function POST(request: Request) {
         paidAt: data.paid_at,
       });
     }
+    await db.update(paymentWebhookEvents).set({ processedAt: new Date(), updatedAt: new Date() }).where(eq(paymentWebhookEvents.providerEventId, eventId));
     return NextResponse.json({ received: true });
   } catch (error) {
     console.error("Paystack webhook processing error:", error);
-    return NextResponse.json({ error: "Webhook processing failed." }, { status: 500 });
+    return NextResponse.json({ error: "Webhook processing failed; provider may retry." }, { status: 500 });
   }
 }
