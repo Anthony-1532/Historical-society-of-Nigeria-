@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { donations, emailOutbox, eventRegistrations, membershipApplications, memberships, payments, paymentAttempts } from "@/db/schema";
+import { donations, emailOutbox, eventRegistrations, membershipApplications, memberships, payments, paymentAttempts, people } from "@/db/schema";
 
 export async function fulfilVerifiedPayment(input: {
   reference: string;
@@ -26,7 +26,7 @@ export async function fulfilVerifiedPayment(input: {
       if (!application) throw new Error("Membership application not found.");
       await tx.update(membershipApplications).set({ status: "paid", updatedAt: new Date() }).where(eq(membershipApplications.id, application.id));
       await tx.insert(memberships).values({ personId: application.personId, applicationId: application.id, status: "active" }).onConflictDoNothing();
-      const [person] = await tx.select().from((await import("@/db/schema")).people).where(eq((await import("@/db/schema")).people.id, application.personId)).limit(1);
+      const [person] = await tx.select().from(people).where(eq(people.id, application.personId)).limit(1);
       if (person) await tx.insert(emailOutbox).values({ recipient: person.email, template: "membership-payment-confirmed", payload: { name: person.fullName, amountKobo: payment.amountKobo, reference: payment.reference } });
     } else if (payment.purpose === "event") {
       const [registration] = await tx.select().from(eventRegistrations).where(eq(eventRegistrations.id, payment.resourceId)).limit(1);
