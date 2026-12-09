@@ -32,10 +32,16 @@ export async function fulfilVerifiedPayment(input: {
       const [registration] = await tx.select().from(eventRegistrations).where(eq(eventRegistrations.id, payment.resourceId)).limit(1);
       if (!registration) throw new Error("Event registration not found.");
       await tx.update(eventRegistrations).set({ status: "confirmed", updatedAt: new Date() }).where(eq(eventRegistrations.id, registration.id));
+      const [person] = await tx.select().from(people).where(eq(people.id, registration.personId)).limit(1);
+      if (person) await tx.insert(emailOutbox).values({ recipient: person.email, template: "event-registration-confirmed", payload: { name: person.fullName, reference: payment.reference } });
     } else {
       const [donation] = await tx.select().from(donations).where(eq(donations.id, payment.resourceId)).limit(1);
       if (!donation) throw new Error("Donation record not found.");
       await tx.update(donations).set({ status: "completed", updatedAt: new Date() }).where(eq(donations.id, donation.id));
+      if (donation.personId) {
+        const [person] = await tx.select().from(people).where(eq(people.id, donation.personId)).limit(1);
+        if (person) await tx.insert(emailOutbox).values({ recipient: person.email, template: "donation-confirmation", payload: { name: person.fullName, amountKobo: payment.amountKobo, reference: payment.reference } });
+      }
     }
   });
 }
