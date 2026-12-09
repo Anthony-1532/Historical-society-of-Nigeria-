@@ -6,6 +6,11 @@ import { isAdminRequest } from "@/lib/admin-auth";
 
 const schema = z.object({ name: z.string().trim().min(2).max(100), description: z.string().max(1000).optional(), amountKobo: z.number().int().min(0).max(100000000) });
 
+export async function GET() {
+  const categories = await db.select().from(membershipCategories).where(eq(membershipCategories.isActive, true));
+  return NextResponse.json({ categories });
+}
+
 export async function POST(request: Request) {
   if (!isAdminRequest(request)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   try {
