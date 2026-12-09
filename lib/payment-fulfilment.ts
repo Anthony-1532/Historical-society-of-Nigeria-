@@ -61,7 +61,7 @@ export async function fulfilVerifiedPayment(input: {
             sender: { name: process.env.ENQUIRY_FROM_NAME || "Historical Society of Nigeria", email: process.env.ENQUIRY_FROM_EMAIL },
             to: [{ email: item.recipient }],
             subject: "Historical Society of Nigeria — payment confirmation",
-            textContent: "Hello " + String(payload.name || "there") + ",\\n\\nThank you. Your payment has been recorded.\\nReference: " + String(payload.reference || "") + "\\n\\nHistorical Society of Nigeria",
+            textContent: "Hello " + String(payload.name || "there") + ",\n\nThank you. Your payment has been recorded.\nReference: " + String(payload.reference || "") + "\n\nHistorical Society of Nigeria",
           }),
         });
         if (response.ok) await db.update(emailOutbox).set({ status: "sent", sentAt: new Date(), updatedAt: new Date() }).where(eq(emailOutbox.id, outboxId));
