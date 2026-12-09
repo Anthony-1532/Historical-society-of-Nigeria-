@@ -4,11 +4,13 @@ import { useState } from "react";
 const links = [
   ["About", "/about"],
   ["Council", "/council"],
+  ["Constitution", "/constitution"],
   ["Membership", "/membership"],
   ["Fellows", "/fellows"],
   ["Publications", "/publications"],
   ["Events", "/events"],
   ["News", "/news"],
+  ["Videos", "/videos"],
   ["Downloads", "/downloads"],
   ["Gallery", "/gallery"],
   ["Donate", "/donate"],
