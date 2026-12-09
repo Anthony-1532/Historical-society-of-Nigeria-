@@ -16,6 +16,7 @@ export async function POST(request: Request) {
     if (payment.purpose === "membership") {
       const [app] = await db.select().from(membershipApplications).where(eq(membershipApplications.id, payment.resourceId)).limit(1);
       if (!app) return NextResponse.json({ error: "Application not found." }, { status: 404 });
+      if (app.status !== "awaiting_payment") return NextResponse.json({ error: "This application has not been approved for payment yet." }, { status: 409 });
       const [person] = await db.select().from(people).where(eq(people.id, app.personId)).limit(1);
       if (!person || person.email.toLowerCase() !== expectedEmail) return NextResponse.json({ error: "Payment owner mismatch." }, { status: 403 });
     } else if (payment.purpose === "event") {
