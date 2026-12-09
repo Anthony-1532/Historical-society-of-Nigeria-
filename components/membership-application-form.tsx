@@ -16,8 +16,9 @@ export function MembershipApplicationForm() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setBusy(true); setStatus("");
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     try {
       const response = await fetch("/api/membership/applications", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -26,7 +27,7 @@ export function MembershipApplicationForm() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to submit application.");
       setStatus("Application received. The Society will review it and contact you with the next steps for payment.");
-      event.currentTarget.reset(); setCategoryId("");
+      formElement.reset(); setCategoryId("");
     } catch (error) { setStatus(error instanceof Error ? error.message : "Something went wrong."); }
     finally { setBusy(false); }
   }
