@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { adminAuditLogs, membershipApplications, payments } from "@/db/schema";
+import { adminAuditLogs, membershipApplications, memberships, payments } from "@/db/schema";
 import { isAdminRequest } from "@/lib/admin-auth";
 
 export async function POST(request: Request, context: { params: { id: string } }) {
@@ -16,6 +16,7 @@ export async function POST(request: Request, context: { params: { id: string } }
       if (application.status !== "pending") throw new Error("Application is not awaiting review.");
       if (application.amountKobo === 0) {
         await tx.update(membershipApplications).set({ status: "paid", updatedAt: new Date() }).where(eq(membershipApplications.id, application.id));
+        await tx.insert(memberships).values({ personId: application.personId, applicationId: application.id, status: "active" }).onConflictDoNothing();
         return { applicationId: application.id, paymentId: null, amountKobo: 0 };
       }
       const reference = "HSN-MEM-" + crypto.randomUUID().replaceAll("-", "");
