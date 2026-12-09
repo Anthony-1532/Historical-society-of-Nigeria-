@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npm run build
+        env:
+          DATABASE_URL: postgres://build:build@127.0.0.1:5432/build
+          PAYSTACK_SECRET_KEY: sk_test_build_only
+          BREVO_API_KEY: build_only
+          ENQUIRY_TO_EMAIL: build@example.com
+          ENQUIRY_FROM_EMAIL: website@example.com
