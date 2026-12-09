@@ -6,19 +6,19 @@ import { donations, payments, people } from "@/db/schema";
 const schema = z.object({
   amountKobo: z.number().int().min(10000).max(100000000),
   fullName: z.string().trim().min(2).max(160).optional(),
-  email: z.string().trim().email().max(254).optional(),
+  email: z.string().trim().email().max(254),
   phone: z.string().trim().max(32).optional(),
   isAnonymous: z.boolean().default(false),
   message: z.string().trim().max(500).optional(),
-}).refine((v) => Boolean(v.email) === Boolean(v.fullName), { message: "Name and email must be supplied together." });
+}).refine((v) => v.isAnonymous || Boolean(v.fullName), { message: "Please provide your name or choose anonymous donation." });
 
 export async function POST(request: Request) {
   try {
     const input = schema.parse(await request.json());
     const result = await db.transaction(async (tx) => {
       let personId: string | null = null;
-      if (input.email && input.fullName) {
-        const [person] = await tx.insert(people).values({ fullName: input.fullName, email: input.email.toLowerCase(), phone: input.phone }).returning();
+      if (input.email) {
+        const [person] = await tx.insert(people).values({ fullName: input.fullName || "Anonymous donor", email: input.email.toLowerCase(), phone: input.phone }).returning();
         personId = person.id;
       }
       const [donation] = await tx.insert(donations).values({ personId, amountKobo: input.amountKobo, isAnonymous: input.isAnonymous, message: input.message }).returning();
