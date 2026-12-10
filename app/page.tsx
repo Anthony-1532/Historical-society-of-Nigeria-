@@ -1,109 +1,141 @@
 import Link from "next/link";
 
 const pillars = [
-  { number: "01", title: "Research & scholarship", copy: "Supporting rigorous historical research, publication and the exchange of ideas.", href: "/publications", link: "Explore publications" },
-  { number: "02", title: "Teaching & learning", copy: "Strengthening the place of history in education and nurturing future historians.", href: "/about", link: "Our purpose" },
-  { number: "03", title: "Public engagement", copy: "Building historical consciousness through dialogue, conferences and shared memory.", href: "/events", link: "Discover events" },
+  { n: "01", title: "Research that moves knowledge forward", copy: "A national home for historical inquiry, rigorous scholarship and the exchange of ideas.", href: "/publications", action: "Explore scholarship" },
+  { n: "02", title: "History in the classroom and beyond", copy: "Supporting educators, students and institutions in keeping the study of history alive.", href: "/about", action: "Our purpose" },
+  { n: "03", title: "A wider public conversation", copy: "Bringing historical knowledge into public life through conferences, lectures and dialogue.", href: "/events", action: "Find our gatherings" },
 ];
 
-const archive = [
-  { date: "18 JUN 2024", type: "Workshop", title: "HSN organises its 3rd History Methodology Workshop", copy: "A gathering for members from across Nigeria's geopolitical zones, hosted at the Nigerian Army Resource Centre, Abuja.", href: "/news" },
-  { date: "17 MAY 2024", type: "Public lecture", title: "The Society's President delivers the Ortom @63 lecture", copy: "A public lecture in Makurdi as part of the 63rd birthday programme of former Benue State governor Samuel Ortom.", href: "/news" },
-  { date: "27 JAN 2024", type: "Society news", title: "Buratai attends the Society's Council meeting", copy: "A report from the first quarterly Council meeting of the year.", href: "/news" },
+const stories = [
+  { date: "18 JUN 2024", kind: "METHODOLOGY", title: "The Society's third History Methodology Workshop", copy: "A gathering of scholars and members focused on the methods, sources and practice of historical research.", href: "/news" },
+  { date: "17 MAY 2024", kind: "PUBLIC LECTURE", title: "The President delivers the Ortom @63 lecture", copy: "A public lecture in Makurdi, part of a programme reflecting on public life and historical memory.", href: "/news" },
+  { date: "27 JAN 2024", kind: "SOCIETY LIFE", title: "The Council convenes for its first quarterly meeting", copy: "A report from the Society's 2024 Council activities, preserved in the news archive.", href: "/news" },
 ];
 
 export default function Home() {
-  return <main>
-    <section className="home-hero">
-      <div className="home-hero-photo" aria-hidden="true" />
-      <div className="home-hero-shade" aria-hidden="true" />
-      <div className="wrap home-hero-inner">
-        <div className="hero-copy">
-          <div className="eyebrow light-eyebrow"><span /> THE HISTORICAL SOCIETY OF NIGERIA</div>
-          <h1>Our past is a<br/><em>living discipline.</em></h1>
-          <p className="hero-intro">Advancing historical scholarship, strengthening the teaching of history and preserving the knowledge that helps us understand Nigeria.</p>
-          <div className="hero-actions">
-            <Link className="button button-gold" href="/about">Discover the Society <span>↗</span></Link>
-            <Link className="hero-text-link" href="/membership">Become a member <span>→</span></Link>
+  return <main className="editorial-home">
+    <section className="masthead-hero">
+      <div className="masthead-image" role="img" aria-label="A quiet library of books and historical collections" />
+      <div className="masthead-overlay" />
+      <div className="wrap masthead-content">
+        <div className="masthead-kicker"><span className="kicker-rule" /> THE HISTORICAL SOCIETY OF NIGERIA <span className="kicker-year">EST. 1955</span></div>
+        <div className="masthead-title-wrap">
+          <p className="masthead-pretitle">THE STUDY OF OUR PAST IS THE WORK OF OUR PRESENT.</p>
+          <h1>History is<br/><em>never finished.</em></h1>
+          <p className="masthead-deck">We bring together the people, scholarship and institutions shaping how Nigeria understands its past — and how that knowledge informs its future.</p>
+          <div className="masthead-actions">
+            <Link className="editorial-button" href="/about">Discover the Society <span>↗</span></Link>
+            <Link className="masthead-secondary" href="/membership">Become a member <span>→</span></Link>
           </div>
         </div>
-        <div className="hero-caption">
-          <span>ESTABLISHED 1955</span>
-          <span>UNIVERSITY COLLEGE IBADAN</span>
-        </div>
+        <div className="masthead-bottom"><span>IBADAN, NIGERIA</span><span className="masthead-bottom-center">SCHOLARSHIP · MEMORY · PUBLIC LIFE</span><span>1955 — PRESENT</span></div>
       </div>
-      <div className="hero-side-note">SCHOLARSHIP · MEMORY · PUBLIC LIFE</div>
+      <div className="hero-vertical-label">A NATIONAL COMMUNITY OF HISTORIANS</div>
     </section>
 
-    <section className="intro-band">
-      <div className="wrap intro-grid">
-        <div className="section-index"><span>01</span><i /> WHO WE ARE</div>
-        <div className="intro-main">
-          <p className="display-copy">A national community committed to the serious study of <em>Nigerian history.</em></p>
-          <div className="intro-bottom">
-            <p>Established in 1955 at the University College Ibadan, the Historical Society of Nigeria brings together historians, educators, students and institutions to promote historical research, teaching, publication and public understanding.</p>
-            <Link className="text-link" href="/about">The Society's story <span>↗</span></Link>
+    <section className="manifesto-section">
+      <div className="wrap manifesto-grid">
+        <div className="section-marker"><span>01 / THE SOCIETY</span><i /></div>
+        <div className="manifesto-copy">
+          <p className="manifesto-lead">A country cannot fully understand where it is going without asking <em>where it has been.</em></p>
+          <div className="manifesto-detail">
+            <p>Founded in 1955 at the University College Ibadan, the Historical Society of Nigeria is a national scholarly community dedicated to the research, teaching, publication and public understanding of Nigerian history.</p>
+            <Link href="/about" className="underlined-link">The story of the Society <span>↗</span></Link>
           </div>
         </div>
       </div>
+      <div className="manifesto-stamp" aria-hidden="true">HSN<br/><small>1955</small></div>
     </section>
 
-    <section className="pillars-section">
+    <section className="numbers-strip">
+      <div className="wrap numbers-grid">
+        <div><strong>1955</strong><span>THE SOCIETY WAS FOUNDED</span></div>
+        <div><strong>1956</strong><span>JOURNAL PUBLICATION BEGAN</span></div>
+        <div><strong>01</strong><span>NATIONAL SCHOLARLY COMMUNITY</span></div>
+        <div className="numbers-note">A living institution.<br/><em>An ongoing conversation.</em></div>
+      </div>
+    </section>
+
+    <section className="work-section">
       <div className="wrap">
-        <div className="section-heading">
-          <div><div className="eyebrow dark-eyebrow">OUR WORK</div><h2>History matters.<br/><em>So does the work.</em></h2></div>
-          <p>We create the conditions for historical knowledge to be researched, debated, taught and shared.</p>
+        <div className="work-heading">
+          <div><div className="section-marker"><span>02 / WHAT WE DO</span><i /></div><h2>Ideas deserve<br/><em>institutions.</em></h2></div>
+          <p>Our work is to make historical knowledge possible, rigorous, accessible and consequential — across generations and across Nigeria.</p>
         </div>
-        <div className="pillar-grid">
-          {pillars.map((item) => <article className="pillar-card" key={item.number}>
-            <div className="pillar-top"><span>{item.number}</span><span className="pillar-arrow">↗</span></div>
+        <div className="work-grid">
+          {pillars.map((item) => <article className="work-card" key={item.n}>
+            <div className="work-card-top"><span>{item.n}</span><span className="work-card-arrow">↗</span></div>
             <h3>{item.title}</h3><p>{item.copy}</p>
-            <Link href={item.href}>{item.link} <span>→</span></Link>
+            <Link href={item.href}>{item.action}<span>↗</span></Link>
           </article>)}
         </div>
       </div>
     </section>
 
-    <section className="history-feature">
-      <div className="history-image" role="img" aria-label="Historic library shelves and archival collections" />
-      <div className="history-panel">
-        <div className="eyebrow light-eyebrow"><span /> OUR FOUNDATIONS</div>
-        <div className="history-year">1955</div>
-        <h2>Rooted in a tradition<br/>of <em>historical inquiry.</em></h2>
-        <p>Founded at the University College Ibadan, the Society emerged from a conviction that the study of Nigeria's past belongs at the centre of education, research and national life.</p>
-        <Link className="text-link text-link-light" href="/about">Read about our history <span>↗</span></Link>
+    <section className="library-feature">
+      <div className="library-photo" role="img" aria-label="Books and shelves in a historic library" />
+      <div className="library-copy">
+        <div className="section-marker section-marker-light"><span>03 / THE KNOWLEDGE ARCHIVE</span><i /></div>
+        <p className="library-overline">READ. QUESTION. REMEMBER.</p>
+        <h2>Knowledge is<br/>our <em>inheritance.</em></h2>
+        <p className="library-description">Explore the Society's publications, journal archive, books and resources — a record of scholarship and debate that continues to shape the study of Nigeria and Africa.</p>
+        <div className="library-links">
+          <Link href="/journals">Journal archive <span>↗</span></Link>
+          <Link href="/books">Books & publications <span>↗</span></Link>
+          <Link href="/downloads">Research resources <span>↗</span></Link>
+        </div>
+        <div className="library-footnote"><span>THE JOURNAL OF THE HISTORICAL SOCIETY OF NIGERIA</span><span>ISSN 0018-2540</span></div>
       </div>
     </section>
 
-    <section className="archive-section">
+    <section className="timeline-section">
+      <div className="wrap timeline-layout">
+        <div className="timeline-intro">
+          <div className="section-marker"><span>04 / OUR HISTORY</span><i /></div>
+          <h2>Rooted in 1955.<br/><em>Still becoming.</em></h2>
+          <p>For generations, the Society has helped create space for historical scholarship, professional exchange and public engagement.</p>
+          <Link href="/about" className="underlined-link">Explore our history <span>↗</span></Link>
+        </div>
+        <div className="timeline-record">
+          <article><span className="timeline-date">1955</span><div><b>A society is founded</b><p>The Historical Society of Nigeria is established at the University College Ibadan.</p></div></article>
+          <article><span className="timeline-date">1956</span><div><b>A journal begins</b><p>The Journal of the Historical Society of Nigeria begins publication.</p></div></article>
+          <article><span className="timeline-date">TODAY</span><div><b>The work continues</b><p>Research, teaching, publication and public dialogue remain central to the Society's mission.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section className="dispatch-section">
       <div className="wrap">
-        <div className="archive-heading">
-          <div><div className="eyebrow dark-eyebrow">FROM THE ARCHIVE</div><h2>Society news &<br/><em>recent activity.</em></h2></div>
-          <Link className="text-link" href="/news">View the news archive <span>↗</span></Link>
+        <div className="dispatch-heading">
+          <div><div className="section-marker"><span>05 / SOCIETY DISPATCHES</span><i /></div><h2>News, ideas<br/><em>and encounters.</em></h2></div>
+          <Link href="/news" className="underlined-link">Visit the news archive <span>↗</span></Link>
         </div>
-        <div className="news-list">
-          {archive.map((item, index) => <article className="news-row" key={item.title}>
-            <div className="news-date">{item.date}<span>{item.type}</span></div>
-            <div className="news-content"><span className="news-number">0{index + 1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></div>
-            <Link className="news-open" href={item.href} aria-label={`Read ${item.title}`}>↗</Link>
+        <div className="dispatch-list">
+          {stories.map((story, i) => <article className="dispatch-row" key={story.title}>
+            <div className="dispatch-index">0{i + 1}</div>
+            <div className="dispatch-meta"><span>{story.date}</span><small>{story.kind}</small></div>
+            <div className="dispatch-story"><h3>{story.title}</h3><p>{story.copy}</p></div>
+            <Link href={story.href} className="dispatch-open" aria-label={`Read ${story.title}`}>↗</Link>
           </article>)}
         </div>
+        <p className="archive-caveat">Archive entries shown are historical records, not announcements of upcoming events.</p>
       </div>
     </section>
 
-    <section className="membership-cta">
-      <div className="wrap membership-cta-inner">
-        <div><div className="eyebrow light-eyebrow"><span /> JOIN THE SOCIETY</div><h2>Be part of the<br/><em>historical conversation.</em></h2></div>
-        <div className="membership-cta-copy"><p>Connect with a national community of historians, researchers, teachers and students committed to the study of history.</p><Link className="button button-gold" href="/membership">Explore membership <span>↗</span></Link></div>
+    <section className="membership-banner">
+      <div className="membership-texture" aria-hidden="true" />
+      <div className="wrap membership-banner-inner">
+        <div><div className="section-marker section-marker-light"><span>06 / JOIN THE CONVERSATION</span><i /></div><h2>History belongs<br/>to <em>all of us.</em></h2></div>
+        <div className="membership-invite"><p>Join a national community of historians, educators, researchers and students committed to the serious study of our shared past.</p><Link className="editorial-button editorial-button-light" href="/membership">Explore membership <span>↗</span></Link></div>
       </div>
     </section>
 
-    <section className="quick-links">
-      <div className="wrap quick-grid">
-        <Link href="/council"><span>GOVERNANCE</span><b>Meet the Council</b><i>↗</i></Link>
-        <Link href="/publications"><span>RESEARCH</span><b>Explore publications</b><i>↗</i></Link>
-        <Link href="/events"><span>GATHERINGS</span><b>Events & conferences</b><i>↗</i></Link>
-        <Link href="/contact"><span>GET IN TOUCH</span><b>Contact the Society</b><i>↗</i></Link>
+    <section className="directory-section">
+      <div className="wrap directory-grid">
+        <Link href="/council"><span>01 — GOVERNANCE</span><b>Meet the Council</b><i>↗</i></Link>
+        <Link href="/events"><span>02 — GATHERINGS</span><b>Conferences & events</b><i>↗</i></Link>
+        <Link href="/publications"><span>03 — SCHOLARSHIP</span><b>Research & publications</b><i>↗</i></Link>
+        <Link href="/contact"><span>04 — CONNECT</span><b>Contact the Society</b><i>↗</i></Link>
       </div>
     </section>
   </main>;
