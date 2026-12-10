@@ -594,3 +594,42 @@ th{background:#35202a}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
  .masthead-image{transform:none}
 }
+
+
+/* Adaptive performance: use device capabilities and user accessibility settings,
+   not fragile user-agent/OS sniffing. */
+@media (hover: none), (pointer: coarse) {
+  .masthead-image { animation: none !important; transform: none !important; }
+  .masthead-title-wrap, .masthead-pretitle { animation: none !important; }
+  .brand:hover .brand-mark,
+  .work-card:hover,
+  .directory-grid>a:hover,
+  .dispatch-row:hover,
+  .masthead-actions a:hover { transform: none !important; }
+  .work-card h3, .work-card p, .work-card>a { transform: none !important; }
+  .editorial-button,.underlined-link,.work-card>a,.dispatch-open,.directory-grid>a { will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .page-transition { transform: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,.resources-panel,.main-nav {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: #f5f0e7 !important;
+  }
+}
+@media (update: slow) {
+  .masthead-image { animation: none !important; transform: none !important; }
+  .site-header,.resources-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (max-width: 900px) {
+  .masthead-image { animation: none; transform: none; }
+  .site-header,.resources-panel { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
