@@ -3,6 +3,8 @@ import { and, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { db } from "@/db";
 import { eventTicketTypes, events } from "@/db/schema";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const now = new Date();
   const published = await db.select().from(events)
