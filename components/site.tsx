@@ -1,6 +1,8 @@
 "use client";
+
 import Link from "next/link";
 import { useState } from "react";
+import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
 
 const primaryLinks = [
   ["About", "/about"],
@@ -34,15 +36,15 @@ export function Header() {
       <div className="wrap header-inner">
         <Brand />
         <button className="mobile-menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>
-          <span /><span />
+          {open ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav className={open ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
           {primaryLinks.map(([name, url]) => <Link key={url} href={url} onClick={() => setOpen(false)}>{name}</Link>)}
           <details className="resources-menu">
-            <summary>Resources <span>⌄</span></summary>
-            <div className="resources-panel">{resourceLinks.map(([name, url]) => <Link key={url} href={url} onClick={() => setOpen(false)}>{name}<span>↗</span></Link>)}</div>
+            <summary>Resources <ChevronDown size={13} strokeWidth={1.8} /></summary>
+            <div className="resources-panel">{resourceLinks.map(([name, url]) => <Link key={url} href={url} onClick={() => setOpen(false)}>{name}<ArrowUpRight size={13} /></Link>)}</div>
           </details>
-          <Link className="header-cta" href="/membership" onClick={() => setOpen(false)}>Join the Society <span>↗</span></Link>
+          <Link className="header-cta" href="/membership" onClick={() => setOpen(false)}>Join the Society <ArrowUpRight size={14} /></Link>
         </nav>
       </div>
     </header>
@@ -61,6 +63,6 @@ export function Footer() {
       <div className="footer-column"><h4>KNOWLEDGE</h4><Link href="/publications">Publications</Link><Link href="/books">Books</Link><Link href="/journals">Journal archive</Link><Link href="/news">News</Link><Link href="/downloads">Downloads</Link></div>
       <div className="footer-column"><h4>CONNECT</h4><Link href="/events">Events & conferences</Link><Link href="/gallery">Gallery</Link><Link href="/videos">Videos</Link><Link href="/donate">Support the Society</Link><Link href="/contact">Contact</Link></div>
     </div>
-    <div className="footer-bottom"><div className="wrap footer-bottom-inner"><span>© {new Date().getFullYear()} Historical Society of Nigeria</span><span>Scholarship · Dialogue · Historical Memory</span><a href="https://www.historicalsocietynigeria.org.ng" target="_blank" rel="noreferrer">Legacy website ↗</a></div></div>
+    <div className="footer-bottom"><div className="wrap footer-bottom-inner"><span>© {new Date().getFullYear()} Historical Society of Nigeria</span><span>Scholarship · Dialogue · Historical Memory</span><a href="https://www.historicalsocietynigeria.org.ng" target="_blank" rel="noreferrer">Legacy website <ArrowUpRight size={12} /></a></div></div>
   </footer>;
 }
