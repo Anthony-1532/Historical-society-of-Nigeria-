@@ -513,3 +513,84 @@ th{background:#35202a}
  .directory-grid>a i{right:13px;top:18px}
 }
 @media(prefers-reduced-motion:reduce){.work-card,.editorial-button,.dispatch-open{transition:none}}
+
+
+/* Immersive archive interactions: depth, glass and gentle motion */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,240,231,.78);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+  border-bottom:1px solid rgba(181,138,81,.24);
+  box-shadow:0 8px 30px rgba(36,21,29,.045);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+.header-inner{height:82px}
+.brand-mark{box-shadow:inset 0 0 0 5px rgba(181,138,81,.045),0 8px 24px rgba(36,21,29,.08);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.brand:hover .brand-mark{transform:rotateY(18deg) rotateZ(-7deg) translateY(-2px);box-shadow:0 12px 30px rgba(36,21,29,.15)}
+.main-nav>a,.resources-menu>summary{display:inline-flex;align-items:center;gap:6px}
+.main-nav>a:not(.header-cta):after{content:"";position:absolute;height:1px;background:var(--gold);left:0;right:100%;bottom:-7px;transition:right .28s ease}
+.main-nav>a:not(.header-cta){position:relative}
+.main-nav>a:not(.header-cta):hover:after{right:0}
+.resources-menu>summary{display:flex;align-items:center;gap:6px}
+.resources-menu>summary svg{transition:transform .25s}
+.resources-menu[open]>summary svg{transform:rotate(180deg)}
+.resources-panel{border-radius:12px;background:rgba(255,250,241,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 24px 70px rgba(36,21,29,.16);border:1px solid rgba(181,138,81,.25);padding:12px}
+.resources-panel a{align-items:center;border-radius:7px;transition:background .2s,transform .2s}
+.resources-panel a:hover{background:rgba(215,183,127,.18);transform:translateX(3px)}
+.header-cta{display:inline-flex;align-items:center;gap:10px;border-radius:3px;box-shadow:0 8px 20px rgba(36,21,29,.12);transition:transform .25s,box-shadow .25s,background .25s}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(36,21,29,.2)}
+.mobile-menu-toggle{align-items:center;justify-content:center;border:1px solid rgba(181,138,81,.45);border-radius:50%;background:rgba(255,250,241,.62);color:var(--green);width:43px;height:43px}
+.mobile-menu-toggle svg{display:block}
+.masthead-hero{perspective:1200px}
+.masthead-image{transform:scale(1.035);animation:archive-drift 22s ease-in-out infinite alternate;will-change:transform}
+.masthead-overlay{pointer-events:none}
+.masthead-title-wrap{transform-style:preserve-3d;animation:hero-arrive .9s cubic-bezier(.2,.8,.2,1) both}
+.masthead-pretitle{animation:fade-rise .7s .12s both}
+.masthead-hero h1{text-shadow:0 12px 48px rgba(0,0,0,.16)}
+.masthead-actions a{transition:transform .28s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+.masthead-actions a:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.manifesto-stamp{transform:rotate(-12deg) perspective(500px) rotateY(-18deg);transition:transform .6s}
+.manifesto-section:hover .manifesto-stamp{transform:rotate(-7deg) perspective(500px) rotateY(12deg) translateY(-5px)}
+.work-card{position:relative;transform-style:preserve-3d;box-shadow:0 0 0 rgba(36,21,29,0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background .25s}
+.work-card:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-8px);box-shadow:0 24px 48px rgba(36,21,29,.12);z-index:2}
+.work-card h3,.work-card p,.work-card>a{transform:translateZ(12px)}
+.library-photo{position:relative;overflow:hidden}
+.library-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(215,183,127,.1),transparent 55%);pointer-events:none}
+.library-feature{perspective:1400px}
+.library-copy{background:rgba(36,21,29,.96);position:relative}
+.library-copy:before{content:"";position:absolute;inset:22px;border:1px solid rgba(215,183,127,.13);pointer-events:none}
+.library-links a{transition:padding .25s,color .25s,background .25s}
+.library-links a:hover{padding-left:12px;color:#e8c991}
+.timeline-record article{transition:padding .3s ease,background .3s}
+.timeline-record article:hover{padding-left:12px;background:linear-gradient(90deg,rgba(215,183,127,.1),transparent)}
+.dispatch-row{transition:background .25s,padding .25s}
+.dispatch-row:hover{background:rgba(255,250,241,.38);padding-inline:14px}
+.dispatch-open{transition:transform .3s,background .25s,color .25s}
+.dispatch-row:hover .dispatch-open{transform:rotate(45deg);background:#35202a;color:#fffaf1}
+.directory-grid>a{transition:background .25s,transform .3s}
+.directory-grid>a:hover{background:rgba(255,250,241,.38);transform:translateY(-4px)}
+.directory-grid>a i{transition:transform .25s}
+.directory-grid>a:hover i{transform:translate(3px,-3px)}
+.editorial-button,.underlined-link,.work-card>a,.dispatch-open,.directory-grid>a{will-change:transform}
+.page-transition{min-height:1px;transform-origin:50% 0}
+@keyframes archive-drift{from{transform:scale(1.035) translate3d(0,0,0)}to{transform:scale(1.095) translate3d(-1.2%,.6%,0)}}
+@keyframes hero-arrive{from{opacity:0;transform:translate3d(0,24px,-18px) rotateX(1deg)}to{opacity:1;transform:translate3d(0,0,0) rotateX(0)}}
+@keyframes fade-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ .site-header{position:sticky}
+ .main-nav{background:rgba(245,240,231,.96);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(181,138,81,.2);border-radius:0 0 14px 14px;box-shadow:0 22px 50px rgba(36,21,29,.13);padding:18px}
+ .mobile-menu-toggle{display:inline-flex}
+}
+@media(max-width:600px){
+ .header-inner{height:72px}
+ .resources-panel{border-radius:10px}
+ .masthead-image{animation-duration:28s}
+ .work-card:hover{transform:translateY(-3px)}
+ .dispatch-row:hover{padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .masthead-image{transform:none}
+}
