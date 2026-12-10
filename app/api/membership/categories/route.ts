@@ -3,6 +3,8 @@ import { and, desc, eq, gte, inArray, isNull, lte, or } from "drizzle-orm";
 import { db } from "@/db";
 import { membershipCategories, membershipFeeVersions } from "@/db/schema";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const categories = await db.select({ id: membershipCategories.id, name: membershipCategories.name, description: membershipCategories.description })
     .from(membershipCategories).where(eq(membershipCategories.isActive, true));
